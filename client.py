@@ -66,6 +66,19 @@ def process_weather_data(data):
        and temperature in Fahrenheit (list).
     -------------------------------------------------------
     """
+    cities = []
+
+    # Separate the data into individual city records.
+    records = data.splitlines()
+
+    for record in records:
+        # Separate each record into its five fields. 
+      	#Hint, use record.split("|")
+        information  = record.split("|")
+        
+        cities.append(information)
+
+    return cities
 
     pass
 
