@@ -48,6 +48,7 @@ def connect_to_server():
     client.close()
 
     return weather_data
+weather_data = connect_to_server()
 
 
 
@@ -81,7 +82,7 @@ def process_weather_data(data):
     return cities
 
     pass
-
+cities = process_weather_data(weather_data)
 
 def display_all_cities(cities):
     """
@@ -95,6 +96,9 @@ def display_all_cities(cities):
        None
     -------------------------------------------------------
     """
+
+    for line in cities:
+        print(line)
 
     pass
 
@@ -112,8 +116,13 @@ def search_city(cities):
     -------------------------------------------------------
     """
 
-    pass
+    user_input = input("What city would you like to search: ")
 
+    for city in cities:
+        if user_input == city[0]:
+            print(city)
+
+    pass
 
 def find_hottest_city(cities):
     """
@@ -127,6 +136,14 @@ def find_hottest_city(cities):
        None
     -------------------------------------------------------
     """
+
+    highest = 0
+    found_city = ""
+    for city in cities:
+        if int(city[3]) >= highest:
+            found_city = city[0]
+            highest = int(city[3])
+    print(found_city)
 
     pass
 
@@ -143,6 +160,11 @@ def filter_cities(cities):
        None
     -------------------------------------------------------
     """
+
+    
+
+
+
 
     pass
 
