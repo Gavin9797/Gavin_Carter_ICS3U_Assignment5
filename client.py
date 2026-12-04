@@ -75,14 +75,13 @@ def process_weather_data(data):
     for record in records:
         # Separate each record into its five fields. 
       	#Hint, use record.split("|")
-        information  = record.split("|")
+        information  = record.split("|") #Allows me to choose a specific part of information from the larger lines of weather information
         
         cities.append(information)
 
     return cities
 
     pass
-cities = process_weather_data(weather_data)
 
 def display_all_cities(cities):
     """
@@ -97,7 +96,7 @@ def display_all_cities(cities):
     -------------------------------------------------------
     """
 
-    for line in cities:
+    for line in cities:  #Prints each line of weather in the cities list
         print(line)
 
     pass
@@ -119,11 +118,11 @@ def search_city(cities):
     user_input = input("What city would you like to search: ")
 
     for city in cities:
-        if user_input == city[0]:
+        if user_input == city[0]: #If the user types something that is the same as the first word on each line in the list it prints the cities info
             print(city)
             found = True
 
-    if found == False:
+    if found == False:  #If you try to type something that is not a city it will print this
         print("city not found")
 
 
@@ -145,7 +144,7 @@ def find_hottest_city(cities):
     highest = 0
     found_city = ""
     for city in cities:
-        if int(city[3]) >= highest:
+        if int(city[3]) >= highest:  #This goes through each line and every time a line has a higher temp it replaces the highest veriable with the new city
             found_city = city[0]
             highest = int(city[3])
     print(found_city)
@@ -166,7 +165,7 @@ def filter_cities(cities):
     user_temp = int(input("What is your temperature: "))
 
     for city in cities:
-        if int(city[3]) > user_temp:
+        if int(city[3]) > user_temp:  #This prints the cities with a temp above the user's input
             print(city)
 
     pass
