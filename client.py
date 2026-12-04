@@ -115,12 +115,17 @@ def search_city(cities):
        None
     -------------------------------------------------------
     """
-
+    found = False
     user_input = input("What city would you like to search: ")
 
     for city in cities:
         if user_input == city[0]:
             print(city)
+            found = True
+
+    if found == False:
+        print("city not found")
+
 
     pass
 
@@ -136,7 +141,7 @@ def find_hottest_city(cities):
        None
     -------------------------------------------------------
     """
-
+    
     highest = 0
     found_city = ""
     for city in cities:
@@ -144,8 +149,6 @@ def find_hottest_city(cities):
             found_city = city[0]
             highest = int(city[3])
     print(found_city)
-
-    pass
 
 
 def filter_cities(cities):
@@ -160,11 +163,11 @@ def filter_cities(cities):
        None
     -------------------------------------------------------
     """
+    user_temp = int(input("What is your temperature: "))
 
-    
-
-
-
+    for city in cities:
+        if int(city[3]) > user_temp:
+            print(city)
 
     pass
 
